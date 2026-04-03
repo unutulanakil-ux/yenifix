@@ -1,0 +1,7 @@
+Bu hotfixte:
+- proxy non-video preview logu repr(preview) oldu
+- movie upstream için daha güçlü header seti eklendi
+- debug kapatıldı, threaded=True yapıldı
+
+Logda şunu ara:
+proxy non-video preview repr:

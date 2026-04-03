@@ -1,0 +1,9 @@
+Bu sürümde eklenenler:
+- Live zapping artık history biriktirmez; channel değişiminde location.replace kullanılır.
+- Live player'da geri tuşu önce kanal listesine/browse sayfasına döner (sessionStorage.liveReturnUrl).
+- Player seek sistemi iki aşamalı hale getirildi:
+  - Timeline odaktayken sağ/sol preview seek yapar
+  - Enter seek'i onaylar
+  - Back seek preview'i iptal eder
+- Timeline odak dışındayken sağ/sol artık sadece focus navigation yapar.
+- Live return url, canlı yayına girerken app.js üzerinden saklanır.

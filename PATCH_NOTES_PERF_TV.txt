@@ -1,0 +1,15 @@
+Bu sürümde:
+- Dizi detay sayfasındaki bölüm içi İzle butonları kaldırıldı, kart direkt açılır oldu.
+- Detail page için focus/navigation fix eklendi.
+- Live TV için ChannelUp/ChannelDown/PageUp/PageDown zapping eklendi.
+- Live player'da autoplay eklendi.
+- Live modda continue.js yüklenmiyor; continue.js içinde de live guard var.
+- Player kumanda mantığı yeniden düzenlendi:
+  - Ok tuşları butonlar arasında focus taşır
+  - Sol/Sağ sadece progress çubuğu odaktaysa seek yapar
+  - Enter odaklı butonu çalıştırır
+- buildSources sadece proxy URL kullanacak şekilde sadeleştirildi.
+- retry/waiting mantığı yumuşatıldı.
+- continue istekleri seyrekleştirildi.
+- Continue rail focus/select desteği eklendi.
+- Navigation refresh throttling eklendi.

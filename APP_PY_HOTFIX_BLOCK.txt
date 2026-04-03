@@ -1,0 +1,13 @@
+Bu bloğu app.py içinde bozuk image_of / choose_best_artwork kısmının yerine koy:
+
+def image_of(item):
+    return choose_best_artwork(item)
+
+def choose_best_artwork(item):
+    for key in ('stream_icon', 'cover', 'cover_big', 'movie_image', 'poster', 'backdrop_path', 'logo'):
+        if isinstance(item, dict):
+            value = item.get(key)
+            if value:
+                return normalize_image_url(value)
+
+    return "https://via.placeholder.com/400x600?text=No+Image"

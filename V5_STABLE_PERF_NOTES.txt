@@ -1,0 +1,18 @@
+Bu paket temiz ana kaynak üzerinden yeniden dengelenmiş sürümdür.
+
+Yapılan ana değişiklikler:
+- Hamburger menü kaldırıldı.
+- Sol sabit 4 küçük menü eklendi.
+- Arama modal yerine sağdan açılan yan panel oldu.
+- Arama en az 4 harften sonra çalışır, ilk 10 sonucu verir.
+- Arama input focus'u sonuç güncellenince düşmez.
+- Ana sayfada hero önizleme/poster döngüsü kaldırıldı.
+- Ana sayfada her mod için sadece ilk kategori içerikleri yüklenir.
+- Browse sayfasında kategori seçilmemişse ilk kategori otomatik açılır.
+- Browse yalnızca seçili kategorinin içeriklerini yükler.
+- Kart açılışları data-href ile sadeleştirildi.
+- Dizi detay sayfası bilgi + yan sezon/bölüm paneli akışına döndü.
+- Player gereksiz butonlardan temizlendi.
+- Türkçe ses izi varsa öncelik verilmeye çalışılır.
+- Canlı TV geri davranışı menüye dönecek şekilde korundu.
+- Continue kayıtlarında item_id/id eşleşmesi düzeltildi.
