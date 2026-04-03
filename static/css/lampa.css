@@ -1,0 +1,124 @@
+.lampa-shell {
+  background: linear-gradient(180deg, #111 0%, #090a0f 100%);
+  color: #fff;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.lampa-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid #292d3a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lampa-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #40e0d0;
+}
+
+.lampa-subtitle {
+  color: #8f98b4;
+  font-size: .92rem;
+}
+
+.lampa-content {
+  padding: 16px 24px 32px;
+}
+
+.lampa-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(20, 24, 36, 0.9);
+  border-bottom: 1px solid #2e3443;
+  margin-bottom: 12px;
+}
+
+.lampa-tab {
+  border: 1px solid #3a4155;
+  background: rgba(255,255,255,0.05);
+  color: #dfe6ff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.lampa-tab.active,
+.lampa-tab:focus {
+  border-color: #40e0d0;
+  background: rgba(64,224,208,0.14);
+  color: #fff;
+  outline: none;
+}
+
+.lampa-topbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(18, 22, 33, 0.9);
+  border-bottom: 1px solid #2e3443;
+}
+
+.lampa-row + .lampa-row {
+  margin-top: 22px;
+}
+
+.lampa-row h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #dce6ff;
+}
+
+.lampa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.lampa-card {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2c3140;
+  background: #131622;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.lampa-card img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.lampa-card strong {
+  display: block;
+  margin-top: 6px;
+  font-size: .86rem;
+  color: #e8efff;
+  min-height: 42px;
+}
+
+.lampa-card:focus,
+.lampa-card:hover {
+  outline: none;
+  transform: translateY(-2px);
+  border-color: #40e0d0;
+  box-shadow: 0 0 20px rgba(64, 224, 208, .35);
+}
+
+.lampa-card:focus-visible {
+  outline: 3px solid #40e0d0;
+  outline-offset: 1px;
+}
+
+@media (min-width: 1400px) {
+  .lampa-card img { height: 130px; }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{% block title %}FIRATFLIX{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="app-shell">
+  <nav class="app-nav">
+    <a class="app-nav__btn selector {{ 'is-active' if request.endpoint=='landing' else '' }}" href="/" title="Ana Sayfa">ANA</a>
+    <a class="app-nav__btn selector {{ 'is-active' if request.endpoint=='browse' and request.args.get('m','movies')=='movies' else '' }}" href="/browse?m=movies" title="Filmler">FILM</a>
+    <a class="app-nav__btn selector {{ 'is-active' if request.endpoint=='browse' and request.args.get('m')=='series' else '' }}" href="/browse?m=series" title="Diziler">DIZI</a>
+    <a class="app-nav__btn selector {{ 'is-active' if request.endpoint=='browse' and request.args.get('m')=='live' else '' }}" href="/browse?m=live" title="Canlı TV">CANLI</a>
+  </nav>
+
+  <div class="app-frame">
+    {% block body %}{% endblock %}
+  </div>
+
+  <aside class="search-drawer" id="searchDrawer" hidden>
+    <div class="search-drawer__head">
+      <div>
+        <div class="search-drawer__eyebrow">ARAMA</div>
+        <h3>İçerik Bul</h3>
+      </div>
+      <button class="icon-btn selector" data-close-search>KAPAT</button>
+    </div>
+    <div class="search-drawer__box">
+      <input id="searchInputDrawer" type="text" placeholder="En az 4 harf yaz...">
+      <div class="search-drawer__hint">4 harften sonra ilk 10 sonuç gelir.</div>
+    </div>
+    <div class="search-drawer__results" id="searchResults"></div>
+  </aside>
+
+  <script src="{{ url_for('static', filename='js/url_helpers.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/spatial-navigation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/remote.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

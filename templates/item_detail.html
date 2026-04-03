@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.title or 'İçerik' }} - FIRATFLIX{% endblock %}
+{% block body %}
+<div class="topbar">
+  <div class="topbar__left">
+    <div class="logo selector" data-href="/">FIRATFLIX</div>
+    <div class="topbar__section">DETAY</div>
+  </div>
+  <div class="topbar__actions">
+    <button class="icon-btn selector" onclick="window.history.back();">GERİ</button>
+    <button class="icon-btn selector" data-open-search>ARA</button>
+  </div>
+</div>
+
+<div class="detail-page">
+  <main class="detail-layout">
+    <section class="detail-main">
+      <div class="detail-poster-wrap">
+        <img src="{{ item.img }}" alt="{{ item.title }}" class="detail-poster" loading="lazy">
+      </div>
+      <div class="detail-copy">
+        <div class="detail-kicker">{{ 'DİZİ' if item.mode=='series' else 'CANLI TV' if item.mode=='live' else 'FİLM' }}</div>
+        <h1>{{ item.title }}</h1>
+        <div class="detail-pills">
+          {% if item.year %}<span>{{ item.year }}</span>{% endif %}
+          {% if item.genre %}<span>{{ item.genre }}</span>{% endif %}
+          {% if item.rating %}<span>⭐ {{ item.rating }}</span>{% endif %}
+        </div>
+        <p class="detail-desc">{{ item.desc or 'Bu içerik için açıklama bulunamadı.' }}</p>
+        {% if item.actors %}<div class="detail-actors"><strong>Oyuncular / Yönetmen:</strong> {{ item.actors }}</div>{% endif %}
+        <div class="detail-actions">
+          {% if item.mode != 'series' %}
+          <a class="hero-btn hero-btn--primary selector" href="/player?mode={{ item.mode }}&id={{ item.id }}&title={{ item.title|urlencode }}&url={{ item.url|urlencode }}">İZLE</a>
+          {% else %}
+          <button class="hero-btn hero-btn--primary selector" id="openSeriesPanel">BÖLÜMLERE GİT</button>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    {% if series_meta %}
+    <aside class="series-side" id="seriesSide">
+      <div class="series-side__head">
+        <div>
+          <div class="series-side__eyebrow">BÖLÜMLER</div>
+          <h2>Sezon ve Bölüm</h2>
+        </div>
+      </div>
+      <div class="series-side__body">
+        <div class="season-list">
+          {% for season in series_meta %}
+          <button class="season-btn selector {{ 'is-active' if loop.first else '' }}" data-season-target="season-{{ loop.index }}">Sezon {{ season.season_num }}</button>
+          {% endfor %}
+        </div>
+        <div class="episode-panel">
+          {% for season in series_meta %}
+          <div class="episode-list {{ 'is-active' if loop.first else '' }}" id="season-{{ loop.index }}">
+            {% for ep in season.episodes %}
+            <a class="episode-card selector" href="/player?mode=series&id={{ ep.id }}&series_id={{ item.id }}&title={{ item.title|urlencode }}%20-%20S{{ season.season_num }}E{{ ep.num or '' }}&url={{ ep.url|urlencode }}">
+              <div class="episode-card__kicker">S{{ season.season_num }}E{{ ep.num or '?' }}</div>
+              <div class="episode-card__title">{{ ep.title or 'Bölüm' }}</div>
+              {% if ep.desc %}<div class="episode-card__desc">{{ ep.desc }}</div>{% endif %}
+            </a>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script>window.pageMode='detail';</script>{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}FIRATFLIX GALAXY{% endblock %}
+{% block body %}
+<div class="topbar">
+  <div class="topbar__left">
+    <div class="logo selector" data-href="/">FIRATFLIX</div>
+    <div class="topbar__section">GALAXY</div>
+  </div>
+  <div class="topbar__actions">
+    <button class="icon-btn selector" data-open-search>ARA</button>
+  </div>
+</div>
+
+<section class="hero hero--compact">
+  <div class="hero__content hero__content--compact">
+    <div class="hero__eyebrow">Hızlı Açılış · Hafif Yük · TV Uyumlu</div>
+    <h1 class="hero__title hero__title--compact">Film, Dizi ve Canlı TV'ye hızlı giriş</h1>
+    <p class="hero__desc hero__desc--compact">İlk açılışta sadece ilk kategori içerikleri yüklenir. Diğer kategoriler seçildiğinde kendi içerikleri ayrı açılır. Böylece gereksiz poster ve veri yükü azalır.</p>
+    <div class="mode-strip">
+      <a class="mode-tile selector" href="/browse?m=movies&c={{ first_movie.category_id }}">
+        <div class="mode-tile__label">FİLMLER</div>
+        <div class="mode-tile__title">{{ first_movie.category_name }}</div>
+      </a>
+      <a class="mode-tile selector" href="/browse?m=series&c={{ first_series.category_id }}">
+        <div class="mode-tile__label">DİZİLER</div>
+        <div class="mode-tile__title">{{ first_series.category_name }}</div>
+      </a>
+      <a class="mode-tile selector" href="/browse?m=live&c={{ first_live.category_id }}">
+        <div class="mode-tile__label">CANLI TV</div>
+        <div class="mode-tile__title">{{ first_live.category_name }}</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<main class="landing-content landing-content--tight">
+  <section class="rail">
+    <div class="rail__head"><h2>{{ first_movie.category_name }}</h2><a class="selector rail__more" href="/browse?m=movies&c={{ first_movie.category_id }}">KATEGORİYİ AÇ</a></div>
+    <div class="rail__body card-rail">
+      {% for item in latest_movies %}
+      <article class="poster-card selector" tabindex="0" data-href="/item/{{ item.mode }}/{{ item.id }}?c={{ first_movie.category_id }}">
+        <img data-src="{{ item.img }}" alt="{{ item.title }}" loading="lazy">
+        <div class="poster-card__meta">
+          <div class="poster-card__title">{{ item.title }}</div>
+          <div class="poster-card__sub">{{ item.year or item.genre }}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="rail">
+    <div class="rail__head"><h2>{{ first_series.category_name }}</h2><a class="selector rail__more" href="/browse?m=series&c={{ first_series.category_id }}">KATEGORİYİ AÇ</a></div>
+    <div class="rail__body card-rail">
+      {% for item in latest_series %}
+      <article class="poster-card selector" tabindex="0" data-href="/item/{{ item.mode }}/{{ item.id }}?c={{ first_series.category_id }}">
+        <img data-src="{{ item.img }}" alt="{{ item.title }}" loading="lazy">
+        <div class="poster-card__meta">
+          <div class="poster-card__title">{{ item.title }}</div>
+          <div class="poster-card__sub">{{ item.year or item.genre }}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="rail">
+    <div class="rail__head"><h2>{{ first_live.category_name }}</h2><a class="selector rail__more" href="/browse?m=live&c={{ first_live.category_id }}">KATEGORİYİ AÇ</a></div>
+    <div class="rail__body card-rail card-rail--channels">
+      {% for item in live_channels %}
+      <article class="channel-card selector" tabindex="0" data-href="/player?mode=live&id={{ item.id }}&title={{ item.title|urlencode }}&url={{ item.url|urlencode }}">
+        <img data-src="{{ item.img }}" alt="{{ item.title }}" loading="lazy">
+        <div class="channel-card__title">{{ item.title }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script>window.pageMode='landing';</script>{% endblock %}

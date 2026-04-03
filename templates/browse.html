@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}FIRATFLIX - {{ mode|upper }}{% endblock %}
+{% block body %}
+<div class="topbar">
+  <div class="topbar__left">
+    <div class="logo selector" data-href="/">FIRATFLIX</div>
+    <div class="topbar__section">{{ 'CANLI TV' if mode=='live' else 'DİZİLER' if mode=='series' else 'FİLMLER' }}</div>
+  </div>
+  <div class="topbar__actions">
+    <button class="icon-btn selector" data-open-search>ARA</button>
+  </div>
+</div>
+
+<div class="browse-shell">
+  <aside class="category-panel">
+    <div class="sidebar__section">KATEGORİLER</div>
+    {% for c in categories %}
+    <a class="sidebar__item selector {{ 'is-active' if cat_id==c.category_id|string else '' }}" href="/browse?m={{ mode }}&c={{ c.category_id }}">{{ c.category_name }}</a>
+    {% endfor %}
+  </aside>
+
+  <main class="content browse-content">
+    <section class="content__section">
+      <div class="content__head content__head--stacked">
+        <h1>{{ current_cat_name }}</h1>
+        <div class="content__hint">Yalnızca seçili kategorinin içerikleri yüklenir.</div>
+      </div>
+      <div class="grid" id="mainGrid">
+        {% for item in items %}
+        <article class="grid-card selector"
+          tabindex="0"
+          data-name="{{ item.title|lower }}"
+          data-href="{% if item.mode == 'live' %}/player?mode=live&id={{ item.id }}&title={{ item.title|urlencode }}&url={{ item.url|urlencode }}{% else %}/item/{{ item.mode }}/{{ item.id }}?c={{ cat_id }}{% endif %}">
+          <div class="grid-card__poster">
+            <img data-src="{{ item.img }}" alt="{{ item.title }}" loading="lazy">
+            {% if item.rating %}<div class="grid-card__badge">{{ item.rating }}</div>{% endif %}
+          </div>
+          <div class="grid-card__title">{{ item.title }}</div>
+          <div class="grid-card__sub">{{ item.year or item.genre }}</div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script>window.pageMode={{ mode|tojson }};</script>{% endblock %}

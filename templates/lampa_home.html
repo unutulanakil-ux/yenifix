@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}FIRATFLIX - Lampa UI{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lampa.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="lampa-shell">
+  <header class="lampa-header">
+    <div class="lampa-logo">FIRATFLIX</div>
+    <div class="lampa-subtitle">Lampa tarzı arayüz</div>
+  </header>
+
+  <nav class="lampa-tabs" role="navigation" aria-label="Kategoriler">
+    <button class="lampa-tab selector active" data-group="all">Hepsi</button>
+    <button class="lampa-tab selector" data-group="movies">Filmler</button>
+    <button class="lampa-tab selector" data-group="series">Diziler</button>
+    <button class="lampa-tab selector" data-group="live">Canlı TV</button>
+  </nav>
+
+  <div class="lampa-topbar">
+    <button class="lampa-tab selector active" data-group="all">Hepsi</button>
+    <button class="lampa-tab selector" data-group="movies">Filmler</button>
+    <button class="lampa-tab selector" data-group="series">Diziler</button>
+    <button class="lampa-tab selector" data-group="live">Canlı TV</button>
+  </div>
+
+  <main class="lampa-content">
+    {% if source == 'tmdb' and tmdb_query %}
+    <section class="lampa-row" data-group="movies">
+      <h2>TMDB: {{ tmdb_query }} (sayfa {{ page }})</h2>
+      <div class="lampa-grid">
+        {% for item in tmdb_results %}
+        <article class="lampa-card" tabindex="0">
+          <img src="{{ item.img }}" alt="{{ item.title }}">
+          <strong>{{ item.title }}</strong>
+          <small>{{ item.desc }}</small>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="lampa-row" data-group="movies">
+      <h2>Öne Çıkanlar</h2>
+      <div class="lampa-grid" id="hero-row">
+        {% for item in hero_items %}
+        <article class="lampa-card" tabindex="0">
+          <img src="{{ item.img }}" alt="{{ item.title }}">
+          <strong>{{ item.title }}</strong>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="lampa-row" data-group="movies">
+      <h2>Yeni Filmler</h2>
+      <div class="lampa-grid">
+        {% for item in latest_movies %}
+        <article class="lampa-card" tabindex="0">
+          <img src="{{ item.img }}" alt="{{ item.title }}">
+          <strong>{{ item.title }}</strong>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="lampa-row" data-group="series">
+      <h2>Popüler Diziler</h2>
+      <div class="lampa-grid">
+        {% for item in popular_series %}
+        <article class="lampa-card" tabindex="0">
+          <img src="{{ item.img }}" alt="{{ item.title }}">
+          <strong>{{ item.title }}</strong>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="lampa-row" data-group="live">
+      <h2>Canlı Kanallar</h2>
+      <div class="lampa-grid">
+        {% for item in live_channels %}
+        <article class="lampa-card" tabindex="0">
+          <img src="{{ item.img }}" alt="{{ item.title }}">
+          <strong>{{ item.title }}</strong>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/lampa.js') }}"></script>
+<script>
+  initLampa();
+</script>
+{% endblock %}
